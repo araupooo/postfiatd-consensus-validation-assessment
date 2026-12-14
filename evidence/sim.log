@@ -1,0 +1,11 @@
+case=full-quorum unl=35 negative_unl=0 effective=35 quorum=28 votes={'ledgerA': 30} final_state=validated:ledgerA case_sha256=da48b7d9ec4dff7e51dfe8d4a53d91ace11807448c66bd9d197b03a9d7740e38
+case=below-quorum-stall unl=35 negative_unl=0 effective=35 quorum=28 votes={'ledgerA': 20} final_state=stall:below-quorum case_sha256=fedf17ddf463196a48610021f8080dd37baae67063bc9788f16cd2299a10c93c
+case=negative-unl-exclusion unl=35 negative_unl=5 effective=30 quorum=24 votes={'ledgerA': 24} final_state=validated:ledgerA case_sha256=910072d3fa16c60ed561072daf582b3cc34acb4e573fbe86db2e1511d21bf0d8
+case=conflicting-validations unl=35 negative_unl=0 effective=35 quorum=28 votes={'ledgerA': 18, 'ledgerB': 17} final_state=stall:conflicting-validations case_sha256=283223e098129837965f5339e786562c4fb2905306478d3520e16cb2066f53ec
+case=minimum-quorum-override unl=35 negative_unl=0 effective=35 quorum=3 votes={'ledgerA': 3} final_state=validated:ledgerA case_sha256=ccbb03d4df063fe66e43c281691b05cedc692f6cf1f5f5ff1bdc471d5a3584a3
+result case=below-quorum-stall final=stall:below-quorum expected=stall:below-quorum
+result case=conflicting-validations final=stall:conflicting-validations expected=stall:conflicting-validations
+result case=full-quorum final=validated:ledgerA expected=validated:ledgerA
+result case=minimum-quorum-override final=validated:ledgerA expected=validated:ledgerA
+result case=negative-unl-exclusion final=validated:ledgerA expected=validated:ledgerA
+simulator=PASS
